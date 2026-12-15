@@ -317,6 +317,38 @@ body.is-printing .mini-kpis {
 }
 .project-start-banner {background:#e8f6ef; border-left:5px solid #169b70; color:#08664c; padding:11px 16px; margin:12px 0; border-radius:6px; font-weight:700;}
 </style>
+<style id="week-navigation-style">
+.head-actions .week-nav {display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:7px 10px;border:1px solid #b9cfe0;border-radius:6px;background:#eef6fc;color:#0a3d5c;font-weight:650;text-decoration:none;white-space:nowrap;font-size:13px;}
+.head-actions .week-nav:hover,.head-actions .week-nav:focus-visible {background:#d8eafa;outline:2px solid #2b76a8;outline-offset:1px;}
+@media(max-width:640px){.head-actions{flex-wrap:wrap;gap:7px}.head-actions .week-nav{padding:8px 9px}}
+@media print {.head-actions .week-nav{display:none!important}}
+</style>
+<style id="week-navigation-fixed-style">
+/* Two fixed-size navigation slots, identical positions in all weekly reports. */
+.head-actions .week-nav-group{display:grid;grid-template-columns:72px 72px;gap:6px;flex:0 0 auto;align-items:center;}
+.head-actions .week-nav-group .week-nav{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:72px;min-width:72px;height:34px;padding:0 6px;border:1px solid #b9cfe0;border-radius:6px;background:#eef6fc;color:#0a3d5c;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap;}
+.head-actions .week-nav-group a.week-nav:hover,.head-actions .week-nav-group a.week-nav:focus-visible{background:#d8eafa;outline:2px solid #2b76a8;outline-offset:1px;}
+.head-actions .week-nav-group .week-nav-disabled{background:#eceff2;color:#939da7;border-color:#d7dde2;cursor:not-allowed;opacity:.8;}
+@media(max-width:640px){.head-actions{flex-wrap:wrap;gap:7px}.head-actions .week-nav-group{grid-template-columns:72px 72px;}}
+@media print{.head-actions .week-nav-group{display:none!important}}
+</style>
+<style id="uniform-four-actions">
+/* Keep all four header actions in a consistent sequence and size. */
+.head-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap;}
+.head-actions .head-legend{margin-right:auto;}
+.head-actions .week-nav-group{display:grid;grid-template-columns:repeat(2,88px);gap:7px;flex:none;}
+.head-actions .week-nav-group .week-nav,
+.head-actions > a.report-directory,
+.head-actions > button#btnExportPdf{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:88px;min-width:88px;height:36px;margin:0;padding:0 6px;border-radius:5px;font-family:inherit;font-size:13px;font-weight:650;line-height:1.1;white-space:nowrap;text-align:center;}
+.head-actions .week-nav-group .week-nav,
+.head-actions > a.report-directory{background:#fff;color:#0a3d5c;border:1px solid #c2d0dc;text-decoration:none;}
+.head-actions .week-nav-group a.week-nav:hover,.head-actions > a.report-directory:hover{background:#e8eef4;color:#0a3d5c;}
+.head-actions .week-nav-group .week-nav-disabled{background:#eceff2;color:#939da7;border-color:#d7dde2;opacity:.8;cursor:not-allowed;}
+.head-actions > button#btnExportPdf{background:#0a3d5c;color:#fff;border:1px solid #0a3d5c;cursor:pointer;}
+.head-actions > button#btnExportPdf:hover{background:#0c4d72;color:#fff;}
+@media(max-width:640px){.head-actions{gap:7px}.head-actions .head-legend{flex-basis:100%;}.head-actions .week-nav-group{grid-template-columns:repeat(2,88px);}}
+@media print{.head-actions .week-nav-group,.head-actions > a.report-directory,.head-actions > button#btnExportPdf{display:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -333,8 +365,11 @@ body.is-printing .mini-kpis {
           <span class="delta up">▲ 改善</span>
           <span class="delta down">▼ 倒退</span>
         </span>
-        <button type="button" id="btnExportPdf" class="no-print">导出 PDF</button>
-        <a class="no-print" href="index.html">← 周报目录</a>
+        <nav class="no-print week-nav-group" aria-label="周报前后导航"><span class="no-print week-nav week-nav-prev week-nav-disabled" aria-disabled="true" title="W44 周报暂无数据">&#x2039; W44</span><a class="no-print week-nav week-nav-next" href="Jizhong_Ningbo_Weekly_2026W46.html" aria-label="next W46">W46 &#x203A;</a></nav>
+<a class="no-print report-directory" href="index.html">← 周报目录</a>
+<button type="button" id="btnExportPdf" class="no-print">导出 PDF</button>
+
+        
       </div>
     </div>
     <h2>主要生产指标（本周平均）</h2>
